@@ -5,57 +5,79 @@
     <title>{{ setting('site_title', 'Nonprofit') }}</title>
 
     <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
         body {
-            margin: 0;
             font-family: "Inter", sans-serif;
-            color: #222;
+            background: #ccc;
+            color: #000;
         }
 
-        /* PARALLAX HERO */
         .hero {
             height: 90vh;
             background-size: cover;
             background-position: center;
-            background-attachment: fixed; /* <— parallax */
+            background-attachment: fixed;
             display: flex;
             align-items: center;
             justify-content: center;
-            text-align: center;
-            padding: 0 20px;
-            color: white;
+            padding: 0;
+            position: relative;
         }
 
-        .hero h1 {
-            font-size: 4rem;
-            margin-bottom: 10px;
+        .parallax {
+            height: 55vh;                    /* FIX: No more big empty block */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
         }
 
-        .hero p {
-            font-size: 1.4rem;
-            opacity: 0.9;
+        /* Light overlay so image is always visible */
+        .parallax::before,
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.15);
         }
 
         .section {
-            padding: 80px 20px;
-            max-width: 900px;
-            margin: auto;
+            background: #bfbfbf;
+            padding: 40px 0;
         }
 
-        .button {
-            background: #005AE2;
-            color: white;
-            padding: 14px 26px;
-            text-decoration: none;
-            display: inline-block;
-            border-radius: 6px;
-            margin-top: 25px;
-            font-size: 1.1rem;
+        .section-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
         }
+
+        .divider {
+            height: 1px;
+            background: #999;
+            margin: 20px 0;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeIn 0.7s ease-out forwards;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .p1 { background-image: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600'); }
+        .p2 { background-image: url('https://images.unsplash.com/photo-1499084732479-de2c02d45fc4?w=1600'); }
+        .p3 { background-image: url('https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?w=1600'); }
     </style>
 </head>
+
 <body>
-
 {{ $slot }}
-
 </body>
 </html>
